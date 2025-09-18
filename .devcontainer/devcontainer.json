@@ -32,8 +32,8 @@
 		}
 	},
 	"mounts": [
-		"source=${env:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,consistency=cached",
-		"source=${env:HOME}/.config,target=/home/vscode/.config,type=bind,consistency=cached"
+		"source=${env:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind",
+		"source=${env:HOME}/.config,target=/home/vscode/.config,type=bind"
 	]
 	// "postCreateCommand": "/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
 	// Databricks CLI is now installed in the Dockerfile
