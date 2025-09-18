@@ -5,8 +5,18 @@
     "dockerfile": "Dockerfile"
   },
 	"features": {
-		"ghcr.io/va-h/devcontainers-features/uv:1": {},
-		"ghcr.io/devcontainers/features/azure-cli:1": {}
+		"ghcr.io/va-h/devcontainers-features/uv:1": {
+			"shellautocompletion": true,
+			"version": "latest"
+		},
+		"ghcr.io/devcontainers/features/azure-cli:1": {
+			"version": "latest",
+			"bicepVersion": "latest"
+		},
+		"ghcr.io/devcontainers/features/github-cli:1": {
+			"installDirectlyFromGitHubRelease": true,
+			"version": "latest"
+		}
 		// "ghcr.io/devcontainers-extra/features/homebrew-package:1": {"package": "databricks"}
 	},
 	"envFile": "../.env",
@@ -21,6 +31,10 @@
 			]
 		}
 	},
+	"mounts": [
+		"source=${env:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,consistency=cached",
+		"source=${env:HOME}/.config,target=/home/vscode/.config,type=bind,consistency=cached"
+	]
 	// "postCreateCommand": "/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
 	// Databricks CLI is now installed in the Dockerfile
   // "postStartCommand": "..."
