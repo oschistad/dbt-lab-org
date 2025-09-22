@@ -15,5 +15,5 @@ RUN curl -fsSL https://github.com/databricks/cli/releases/download/v0.268.0/data
 RUN curl -fsSL https://public.cdn.getdbt.com/fs/install/install.sh | sh -s -- --update \
     && $HOME/.local/bin/dbt --version
 RUN pipx install snowflake-cli
-RUN snow --install-completion
+RUN /bin/bash -c snow --install-completion
 # Optionally set environment variables here, or keep them in devcontainer.json

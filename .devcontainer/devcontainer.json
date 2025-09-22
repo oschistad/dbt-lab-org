@@ -19,7 +19,7 @@
 		}
 		// "ghcr.io/devcontainers-extra/features/homebrew-package:1": {"package": "databricks"}
 	},
-	"envFile": "../.env",
+	"envFile": "../.env", 
 	"remoteEnv": {
 		"MY_DYNAMIC_VARIABLE": "some-value",
 		"ANOTHER_VAR": "another-value"
