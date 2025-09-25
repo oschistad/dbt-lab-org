@@ -16,4 +16,6 @@ RUN curl -fsSL https://public.cdn.getdbt.com/fs/install/install.sh | sh -s -- --
     && $HOME/.local/bin/dbt --version
 RUN pipx install snowflake-cli
 RUN /bin/bash -c snow --install-completion
+
 # Optionally set environment variables here, or keep them in devcontainer.json
+# ENV AIRFLOW_HOME=/workspaces/dbt-lab/airflow

@@ -19,7 +19,10 @@
 		}
 		// "ghcr.io/devcontainers-extra/features/homebrew-package:1": {"package": "databricks"}
 	},
-	"envFile": "../.env", 
+	"envFile": "../.env",
+	"containerEnv": {
+		"AIRFLOW_HOME": "/workspaces/dbt-lab/airflow"
+	},
 	"remoteEnv": {
 		"MY_DYNAMIC_VARIABLE": "some-value",
 		"ANOTHER_VAR": "another-value"
@@ -35,10 +38,10 @@
 		"source=${env:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind",
 		"source=${env:HOME}/.config,target=/home/vscode/.config,type=bind",
 		"source=${env:HOME}/.dbt,target=/home/vscode/.dbt,type=bind"
-	]
+	],
 	// "postCreateCommand": "/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
 	// Databricks CLI is now installed in the Dockerfile
-  // "postStartCommand": "..."
+   	"postStartCommand": ".devcontainer/install_airflow.sh && /usr/local/bin/airflow standalone"
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	// "features": {},
