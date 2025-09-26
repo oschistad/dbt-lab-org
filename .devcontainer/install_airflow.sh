@@ -9,4 +9,6 @@ CONSTRAINT_URL="https://raw.githubusercontent.com/apache/airflow/constraints-${A
 # For example this would install 3.0.0 with python 3.9: https://raw.githubusercontent.com/apache/airflow/constraints-3.0.6/constraints-3.9.txt
 
 sudo uv pip install --system "apache-airflow==${AIRFLOW_VERSION}" --constraint "${CONSTRAINT_URL}"
-mkdir $HOME/airflow
+sudo uv pip install --system apache-airflow-providers-postgres
+mkdir -p $HOME/airflow
+sudo chown $UID $HOME/airflow
